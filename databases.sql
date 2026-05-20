@@ -1,0 +1,5 @@
+CREATE DATABASE IF NOT EXISTS lost_found_user DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS lost_found_clue DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS lost_found_audit DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS lost_found_subscription DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS lost_found_notification DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS notification (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    type VARCHAR(64) NOT NULL,
+    title VARCHAR(128) NOT NULL,
+    content VARCHAR(500) NOT NULL,
+    related_clue_id BIGINT,
+    read_status TINYINT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    read_at DATETIME NULL
+);

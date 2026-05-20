@@ -1,0 +1,62 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      default-filters:
+        - PreserveHostHeader
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - StripPrefix=1
+        - id: clue-service
+          uri: lb://clue-service
+          predicates:
+            - Path=/api/clues/**
+          filters:
+            - StripPrefix=1
+        - id: audit-service
+          uri: lb://audit-service
+          predicates:
+            - Path=/api/audits/**
+          filters:
+            - StripPrefix=1
+        - id: subscription-service
+          uri: lb://subscription-service
+          predicates:
+            - Path=/api/subscriptions/**
+          filters:
+            - StripPrefix=1
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - StripPrefix=1
+
+security:
+  gateway:
+    whitelist:
+      - /api/users/login
+      - /api/users/register
+      - /api/_gateway/**
+      - /actuator/health
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

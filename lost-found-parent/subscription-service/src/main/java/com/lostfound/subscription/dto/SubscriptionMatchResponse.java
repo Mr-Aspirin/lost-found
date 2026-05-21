@@ -13,7 +13,6 @@ public class SubscriptionMatchResponse {
     private String category;
     private String location;
     private String matchedFields;
-    private boolean notificationCreated;
     private LocalDateTime createdAt;
 
     public Long getId() {
@@ -86,14 +85,6 @@ public class SubscriptionMatchResponse {
 
     public void setMatchedFields(String matchedFields) {
         this.matchedFields = matchedFields;
-    }
-
-    public boolean isNotificationCreated() {
-        return notificationCreated;
-    }
-
-    public void setNotificationCreated(boolean notificationCreated) {
-        this.notificationCreated = notificationCreated;
     }
 
     public LocalDateTime getCreatedAt() {

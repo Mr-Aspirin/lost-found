@@ -214,7 +214,6 @@ onMounted(loadMyClues)
           <div class="toolbar-row">
             <div>
               <h2 class="section-title">我的历史发布线索</h2>
-              <p class="section-subtitle">这里保留你发过的线索记录和当前状态。</p>
             </div>
             <div class="toolbar-meta">{{ myCluePager.total }} 条</div>
           </div>
@@ -317,12 +316,6 @@ onMounted(loadMyClues)
 .dialog-section + .dialog-section {
   padding-top: 18px;
   border-top: 1px solid var(--lf-border);
-}
-
-.pagination-wrap {
-  display: flex;
-  justify-content: center;
-  margin-top: 20px;
 }
 
 .title-link {

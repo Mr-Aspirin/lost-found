@@ -52,6 +52,16 @@ async function loadHistory() {
   }
 }
 
+function handlePendingPageChange(page) {
+  pendingPager.page = page
+  loadPending()
+}
+
+function handleHistoryPageChange(page) {
+  historyPager.page = page
+  loadHistory()
+}
+
 async function handleApprove(row) {
   const { value } = await ElMessageBox.prompt('可选填写通过备注，便于留档。', '审核通过', {
     inputPlaceholder: '例如：信息完整，审核通过',
@@ -126,6 +136,17 @@ onMounted(() => {
             </template>
           </el-table-column>
         </el-table>
+
+        <div class="pagination-wrap">
+          <el-pagination
+            background
+            layout="prev, pager, next"
+            :current-page="pendingPager.page"
+            :page-size="pendingPager.size"
+            :total="pendingPager.total"
+            @current-change="handlePendingPageChange"
+          />
+        </div>
       </section>
 
       <section class="glass-panel stack-panel">
@@ -167,6 +188,17 @@ onMounted(() => {
             <template #default="{ row }">{{ formatDateTime(row.auditedAt) }}</template>
           </el-table-column>
         </el-table>
+
+        <div class="pagination-wrap">
+          <el-pagination
+            background
+            layout="prev, pager, next"
+            :current-page="historyPager.page"
+            :page-size="historyPager.size"
+            :total="historyPager.total"
+            @current-change="handleHistoryPageChange"
+          />
+        </div>
       </section>
     </div>
   </div>

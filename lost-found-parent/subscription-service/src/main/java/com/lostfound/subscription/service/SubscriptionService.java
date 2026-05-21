@@ -21,15 +21,18 @@ import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 @Service
 public class SubscriptionService {
 
     private static final String INTERNAL_TOKEN = "lost-found-internal";
+    private static final Map<String, String> MATCHED_FIELD_LABELS = createMatchedFieldLabels();
 
     private final SubscriptionMapper subscriptionMapper;
     private final SubscriptionMatchRecordMapper subscriptionMatchRecordMapper;
@@ -169,7 +172,14 @@ public class SubscriptionService {
     }
 
     private String buildNotificationContent(CluePublishedEvent event, Set<String> matchedFields) {
-        return "线索《" + event.getTitle() + "》已发布，匹配到你的订阅条件: " + String.join("、", matchedFields);
+        return "线索《" + event.getTitle() + "》已发布，匹配到你的订阅条件: " + joinMatchedFieldLabels(matchedFields);
+    }
+
+    private String joinMatchedFieldLabels(Set<String> matchedFields) {
+        return matchedFields.stream()
+                .map(field -> MATCHED_FIELD_LABELS.getOrDefault(field, field))
+                .reduce((left, right) -> left + "、" + right)
+                .orElse("");
     }
 
     private boolean containsIgnoreCase(String source, String target) {
@@ -219,7 +229,6 @@ public class SubscriptionService {
         response.setCategory(record.getCategory());
         response.setLocation(record.getLocation());
         response.setMatchedFields(record.getMatchedFields());
-        response.setNotificationCreated(record.getNotificationCreated() != null && record.getNotificationCreated() == 1);
         response.setCreatedAt(record.getCreatedAt());
         return response;
     }
@@ -234,5 +243,13 @@ public class SubscriptionService {
         }
         String normalized = value.trim();
         return StringUtils.hasText(normalized) ? normalized : null;
+    }
+
+    private static Map<String, String> createMatchedFieldLabels() {
+        Map<String, String> labels = new HashMap<>();
+        labels.put("keyword", "关键词");
+        labels.put("location", "地点");
+        labels.put("category", "分类");
+        return labels;
     }
 }

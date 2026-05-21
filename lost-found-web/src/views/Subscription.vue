@@ -98,6 +98,16 @@ async function handleDelete(id) {
   loadSubscriptions()
 }
 
+function handleSubscriptionPageChange(page) {
+  subscriptionPager.page = page
+  loadSubscriptions()
+}
+
+function handleMatchPageChange(page) {
+  matchPager.page = page
+  loadMatches()
+}
+
 onMounted(() => {
   loadSubscriptions()
   loadMatches()
@@ -153,6 +163,17 @@ onMounted(() => {
               </template>
             </el-table-column>
           </el-table>
+
+          <div class="pagination-wrap">
+            <el-pagination
+              background
+              layout="prev, pager, next"
+              :current-page="subscriptionPager.page"
+              :page-size="subscriptionPager.size"
+              :total="subscriptionPager.total"
+              @current-change="handleSubscriptionPageChange"
+            />
+          </div>
         </div>
 
         <div class="glass-panel stack-panel full-width">
@@ -173,17 +194,21 @@ onMounted(() => {
             <el-table-column label="命中字段" min-width="140">
               <template #default="{ row }">{{ getMatchedFieldsLabel(row.matchedFields) }}</template>
             </el-table-column>
-            <el-table-column label="通知状态" min-width="120">
-              <template #default="{ row }">
-                <el-tag :type="row.notificationCreated ? 'success' : 'warning'">
-                  {{ row.notificationCreated ? '已通知' : '待通知' }}
-                </el-tag>
-              </template>
-            </el-table-column>
             <el-table-column label="匹配时间" min-width="180">
               <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
             </el-table-column>
           </el-table>
+
+          <div class="pagination-wrap">
+            <el-pagination
+              background
+              layout="prev, pager, next"
+              :current-page="matchPager.page"
+              :page-size="matchPager.size"
+              :total="matchPager.total"
+              @current-change="handleMatchPageChange"
+            />
+          </div>
         </div>
       </section>
     </div>

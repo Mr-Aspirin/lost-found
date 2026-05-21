@@ -106,12 +106,6 @@ onMounted(loadData)
   margin-top: 18px;
 }
 
-.pagination-wrap {
-  display: flex;
-  justify-content: center;
-  margin-top: 20px;
-}
-
 @media (max-width: 1040px) {
   .clue-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

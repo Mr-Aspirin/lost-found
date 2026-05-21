@@ -238,7 +238,7 @@ INSERT INTO subscription (id, user_id, keyword, location, category, created_at, 
 INSERT INTO subscription_match_record (id, subscription_id, user_id, clue_id, clue_title, clue_type, category, location, matched_fields, notification_created, created_at) VALUES
 (1, 1, 3, 2,  '图书馆捡到校园卡',         'FOUND', '证件',   '图书馆服务台',      'keyword,location,category', 1, '2026-05-20 10:43:00'),
 (2, 2, 4, 1,  '图书馆丢失黑色钱包',       'LOST',  '日用品', '图书馆一楼自习区',  'keyword,location,category', 1, '2026-05-20 10:19:00'),
-(3, 3, 2, 3,  '教学楼寻找蓝牙耳机仓',     'LOST',  '数码',   '二教 302',          'keyword,location,category', 0, '2026-05-20 11:01:00'),
+(3, 3, 2, 3,  '教学楼寻找蓝牙耳机仓',     'LOST',  '数码',   '二教 302',          'keyword,location,category', 1, '2026-05-20 11:01:00'),
 (4, 4, 5, 8,  '实验楼门口遗失白色水杯',   'LOST',  '日用品', '实验楼 A 栋门口',  'keyword,location,category', 1, '2026-05-20 15:19:00'),
 (5, 5, 6, 12, '南门捡到宿舍门禁卡',       'FOUND', '证件',   '学校南门保安亭',   'keyword,location,category', 1, '2026-05-20 20:23:00'),
 (6, 6, 7, 7,  '宿舍楼下看到快递包裹散落', 'LEAD',  '其他',   '3 号宿舍楼门口',   'keyword,location',          1, '2026-05-20 14:19:00'),
@@ -264,15 +264,15 @@ CREATE TABLE notification (
 
 INSERT INTO notification (id, user_id, type, title, content, related_clue_id, read_status, created_at, read_at) VALUES
 (1,  2, 'AUDIT_RESULT',       '线索审核结果通知',   '你发布的线索《图书馆丢失黑色钱包》已审核通过，原因: 信息完整，审核通过',                         1, 1, '2026-05-20 10:18:10', '2026-05-20 10:40:00'),
-(2,  3, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《图书馆捡到校园卡》已发布，匹配到你的订阅条件: keyword、location、category',               2, 0, '2026-05-20 10:43:10', NULL),
+(2,  3, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《图书馆捡到校园卡》已发布，匹配到你的订阅条件: 关键词、地点、分类',                         2, 0, '2026-05-20 10:43:10', NULL),
 (3,  2, 'AUDIT_RESULT',       '线索审核结果通知',   '你发布的线索《代考资料转让线索》已审核驳回，原因: 命中敏感词: 代考; 内容违规，不允许发布',     4, 0, '2026-05-20 11:34:10', NULL),
-(4,  4, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《图书馆丢失黑色钱包》已发布，匹配到你的订阅条件: keyword、location、category',             1, 0, '2026-05-20 10:19:10', NULL),
+(4,  4, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《图书馆丢失黑色钱包》已发布，匹配到你的订阅条件: 关键词、地点、分类',                       1, 0, '2026-05-20 10:19:10', NULL),
 (5,  3, 'AUDIT_RESULT',       '线索审核结果通知',   '你发布的线索《在食堂看到灰色电脑包》已审核通过，原因: 审核通过，后续已被失主确认',             5, 1, '2026-05-20 12:18:10', '2026-05-20 13:35:00'),
 (6,  5, 'AUDIT_RESULT',       '线索审核结果通知',   '你发布的线索《实验楼门口遗失白色水杯》已审核通过，原因: 地点和物品特征明确，审核通过',         8, 0, '2026-05-20 15:18:10', NULL),
-(7,  6, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《南门捡到宿舍门禁卡》已发布，匹配到你的订阅条件: keyword、location、category',             12, 0, '2026-05-20 20:23:10', NULL),
-(8,  7, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《宿舍楼下看到快递包裹散落》已发布，匹配到你的订阅条件: keyword、location',                 7, 0, '2026-05-20 14:19:10', NULL),
-(9,  2, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《操场看台丢失运动手环》已发布，匹配到你的订阅条件: keyword、location、category',             11, 0, '2026-05-20 19:37:10', NULL),
-(10, 3, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《行政楼前捡到车钥匙》已发布，匹配到你的订阅条件: keyword、location、category',               15, 1, '2026-05-20 21:53:10', '2026-05-20 22:10:00'),
+(7,  6, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《南门捡到宿舍门禁卡》已发布，匹配到你的订阅条件: 关键词、地点、分类',                       12, 0, '2026-05-20 20:23:10', NULL),
+(8,  7, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《宿舍楼下看到快递包裹散落》已发布，匹配到你的订阅条件: 关键词、地点',                         7, 0, '2026-05-20 14:19:10', NULL),
+(9,  2, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《操场看台丢失运动手环》已发布，匹配到你的订阅条件: 关键词、地点、分类',                       11, 0, '2026-05-20 19:37:10', NULL),
+(10, 3, 'SUBSCRIPTION_MATCH', '订阅线索匹配提醒', '线索《行政楼前捡到车钥匙》已发布，匹配到你的订阅条件: 关键词、地点、分类',                         15, 1, '2026-05-20 21:53:10', '2026-05-20 22:10:00'),
 (11, 4, 'AUDIT_RESULT',       '线索审核结果通知',   '你发布的线索《行政楼前捡到车钥匙》已审核通过，原因: 特征明显，允许发布',                       15, 0, '2026-05-20 21:52:10', NULL),
 (12, 3, 'AUDIT_RESULT',       '线索审核结果通知',   '你发布的线索《宿舍楼大厅寻找平板电脑》已进入待审核队列，请留意后续处理结果。',                   14, 0, '2026-05-20 21:10:20', NULL);
 

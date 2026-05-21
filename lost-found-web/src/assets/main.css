@@ -283,6 +283,12 @@ a {
   margin: 18px 0;
 }
 
+.pagination-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
 .el-table {
   --el-table-header-bg-color: #f8fafc;
   --el-table-border-color: var(--lf-border);

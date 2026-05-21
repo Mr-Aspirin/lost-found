@@ -37,6 +37,11 @@ async function handleReadAll() {
   loadNotifications()
 }
 
+function handlePageChange(page) {
+  pager.page = page
+  loadNotifications()
+}
+
 onMounted(loadNotifications)
 </script>
 
@@ -86,6 +91,17 @@ onMounted(loadNotifications)
           </article>
 
           <div v-if="!pager.records.length && !loading" class="empty-state">当前没有通知记录，新的审核或匹配结果会自动出现在这里。</div>
+        </div>
+
+        <div class="pagination-wrap">
+          <el-pagination
+            background
+            layout="prev, pager, next"
+            :current-page="pager.page"
+            :page-size="pager.size"
+            :total="pager.total"
+            @current-change="handlePageChange"
+          />
         </div>
       </section>
     </div>

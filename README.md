@@ -19,6 +19,17 @@
 - Spring Boot Admin 服务监控
 - OpenAPI 接口文档
 
+## 系统模块
+
+- 用户模块：注册、登录、当前用户信息、昵称修改、密码修改
+- 线索模块：线索发布、线索墙分页、搜索筛选、详情查看、点赞互动、我的线索
+- 审核模块：待审核线索处理、敏感词校验、审核记录管理
+- 订阅模块：关键词、地点、分类订阅与匹配记录查看
+- 通知模块：审核结果通知、订阅匹配通知、未读统计、已读处理
+- 网关与鉴权模块：统一入口、JWT 校验、请求转发、跨域处理
+- 注册与配置模块：Eureka 服务发现、Config 配置中心
+- 运维监控模块：Spring Boot Admin 服务监控、OpenAPI 接口文档、Zipkin 链路追踪
+
 ## 技术栈
 
 ### 后端
@@ -190,7 +201,7 @@ java -jar D:\Projects\lost-found\lost-found-parent\notification-service\target\n
 ```powershell
 cd D:\Projects\lost-found\lost-found-web
 npm install
-npx vite --host 0.0.0.0
+npm run dev -- --host 0.0.0.0
 ```
 
 本地开发代理：

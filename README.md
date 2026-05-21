@@ -48,6 +48,7 @@
 - `Springdoc OpenAPI`
 - `Spring Boot Admin`
 - `Micrometer Tracing`
+- `Zipkin Reporter`
 
 ### 前端
 
@@ -61,7 +62,7 @@
 ## 项目结构
 
 ```text
-D:\Projects\lost-found
+lost-found
 ├── lost-found-parent   后端 Maven 多模块工程
 ├── lost-found-web      前端 Vue 3 工程
 ├── databases.sql       数据库建库脚本
@@ -129,13 +130,13 @@ docker run -d --name lost-found-zipkin -p 9411:9411 openzipkin/zipkin
 ### 1. 仅创建业务库
 
 ```powershell
-Get-Content -Raw D:\Projects\lost-found\databases.sql | docker exec -i lost-found-mysql mysql -uroot -p123456
+Get-Content -Raw .\databases.sql | docker exec -i lost-found-mysql mysql -uroot -p123456
 ```
 
 ### 2. 重置并初始化完整演示数据
 
 ```powershell
-Get-Content -Raw D:\Projects\lost-found\init.sql | docker exec -i lost-found-mysql mysql -uroot -p123456
+Get-Content -Raw .\init.sql | docker exec -i lost-found-mysql mysql -uroot -p123456
 ```
 
 `init.sql` 可重复执行，会完成：
@@ -178,33 +179,33 @@ Get-Content -Raw D:\Projects\lost-found\init.sql | docker exec -i lost-found-mys
 构建：
 
 ```powershell
-cd D:\Projects\lost-found\lost-found-parent
+cd .\lost-found-parent
 mvn clean package
 ```
 
 分别启动：
 
 ```powershell
-java -jar D:\Projects\lost-found\lost-found-parent\eureka-server\target\eureka-server-1.0.0-SNAPSHOT.jar
-java -jar D:\Projects\lost-found\lost-found-parent\config-server\target\config-server-1.0.0-SNAPSHOT.jar
-java -jar D:\Projects\lost-found\lost-found-parent\admin-server\target\admin-server-1.0.0-SNAPSHOT.jar
-java -jar D:\Projects\lost-found\lost-found-parent\gateway-service\target\gateway-service-1.0.0-SNAPSHOT.jar
-java -jar D:\Projects\lost-found\lost-found-parent\user-service\target\user-service-1.0.0-SNAPSHOT.jar
-java -jar D:\Projects\lost-found\lost-found-parent\clue-service\target\clue-service-1.0.0-SNAPSHOT.jar
-java -jar D:\Projects\lost-found\lost-found-parent\audit-service\target\audit-service-1.0.0-SNAPSHOT.jar
-java -jar D:\Projects\lost-found\lost-found-parent\subscription-service\target\subscription-service-1.0.0-SNAPSHOT.jar
-java -jar D:\Projects\lost-found\lost-found-parent\notification-service\target\notification-service-1.0.0-SNAPSHOT.jar
+java -jar .\eureka-server\target\eureka-server-1.0.0-SNAPSHOT.jar
+java -jar .\config-server\target\config-server-1.0.0-SNAPSHOT.jar
+java -jar .\admin-server\target\admin-server-1.0.0-SNAPSHOT.jar
+java -jar .\gateway-service\target\gateway-service-1.0.0-SNAPSHOT.jar
+java -jar .\user-service\target\user-service-1.0.0-SNAPSHOT.jar
+java -jar .\clue-service\target\clue-service-1.0.0-SNAPSHOT.jar
+java -jar .\audit-service\target\audit-service-1.0.0-SNAPSHOT.jar
+java -jar .\subscription-service\target\subscription-service-1.0.0-SNAPSHOT.jar
+java -jar .\notification-service\target\notification-service-1.0.0-SNAPSHOT.jar
 ```
 
 ## 前端启动
 
 ```powershell
-cd D:\Projects\lost-found\lost-found-web
+cd .\lost-found-web
 npm install
 npm run dev -- --host 0.0.0.0
 ```
 
-本地开发代理：
+前端开发代理：
 
 ```text
 /api -> http://localhost:8080
@@ -284,20 +285,18 @@ curl http://localhost:9005/actuator/health
 ### 前端构建
 
 ```powershell
-cd D:\Projects\lost-found\lost-found-web
+cd .\lost-found-web
 npm run build
 ```
 
 ### 后端构建
 
 ```powershell
-cd D:\Projects\lost-found\lost-found-parent
+cd .\lost-found-parent
 mvn -DskipTests package
 ```
 
 ## 说明
 
-- `gateway-service` 已允许匿名只读访问公开线索接口
-- `user-service` 已固定使用 `9006`
 - 链路追踪直接对接 Docker 中的 Zipkin 容器
 - 管理端监控采用 Eureka 自动发现模式
